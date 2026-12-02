@@ -1,6 +1,10 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v25 — WONJUN'S 버전. 제목 앞 몰 배지·제목 뒤 피카츄 번개·오프닝 몰 세 알·
+      배경 몰 장식·'영어 놀이' 제목 몰 아이콘을 넣어 포켓몬 느낌을 마무리.
+      파비콘을 몰 SVG로. (배경에 남아 있던 하트·음표 장식도 정리)
+
    v24 — 놀이 아이콘 5종·Class5·상단 알약 미니 아이콘을 포켓몬과 어울리는
       귀엽고 중성적인 3D 토이/클레이 톤(크림 옐로우·민트·스카이·코랄)으로 전면 교체.
       카드 배경·보더·그림자·배지에 남아 있던 차가운 겨울왕국 블루/핑크/라벤더를
@@ -22,12 +26,13 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v24";
+var CACHE = "chocofun-english-v25";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
    처음 볼 때 받아 캐시에 남긴다(아래 fetch 처리). */
-var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
+var ASSETS = ["./manifest.webmanifest", "./favicon.svg", "./icon-192.png",
+              "./images/ui/poke-ball.svg",
               /* v20: MUSIC 카드의 두 곡 — 오프라인에서도 그대로 들을 수 있게 미리 담아 둔다 */
               "./audio/phonics_1.mp3?v=10b", "./audio/who_stole_the_cookie-1.mp3?v=20",
               /* v23: 오프닝 피카츄 · 곡 카드 그림 · 상단 도감 버튼 · 친구 줄 */

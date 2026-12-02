@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="초코펀 영어">
 <title>WONJUN'S CHOCOFUN ENGLISH</title>
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
@@ -59,6 +60,9 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(225,110,85,.5);outli
 /* v16: 배경 눈송이는 v15까지 9개가 쉬지 않고 떠다녀 iPad에서 늘 합성되고 있었다.
    그림은 그대로 두고 움직임만 멈춰 정적 장식으로 쓴다 (첫 화면 애니메이션 0개). */
 .bg i{position:absolute;font-style:normal;color:#ffd979;opacity:.6}
+/* v25: 배경 장식 일부를 몰로 — 포켓몬 느낌을 뒤에서 한 번 더 */
+.bg i.ball{width:20px;height:20px;font-size:0;
+  background:url("./images/ui/poke-ball.svg") center/contain no-repeat;opacity:.3}
 .bg i:nth-child(1){top:4%;left:4%;font-size:19px;color:#ffd15c}
 .bg i:nth-child(2){top:13%;right:6%;font-size:14px;color:#ffb3b0;opacity:.65}
 .bg i:nth-child(3){top:33%;left:1.5%;font-size:12px;opacity:.4}
@@ -67,6 +71,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(225,110,85,.5);outli
 .bg i:nth-child(6){top:78%;right:7%;font-size:18px;color:#b7e2d3;opacity:.55}
 .bg i:nth-child(7){top:90%;left:30%;font-size:14px;color:#ffd8a8;opacity:.45}
 .bg i:nth-child(8){top:57%;right:40%;font-size:11px;color:#cfe9d8;opacity:.35}
+.bg i.ball{opacity:.22}
 
 /* v19: 지금 이 기기에 떠 있는 버전 — 첫 화면 오른쪽 아래 구석에 아주 작게.
    (무스크롤을 건드리지 않게 fixed 로 띄우고, 놀이·팝업이 열리면 숨긴다) */
@@ -102,6 +107,13 @@ body.layer-open .ver-tag{opacity:0}
 }
 .brand .b2{color:#c08a2a}
 .brand .b3{color:#2f9bb8}
+/* v25: 포켓몬 강조 — 제목 앞 몰 배지, 제목 뒤 피카츄 번개 */
+.brand::before{
+  content:"";flex:none;align-self:center;
+  width:1.14em;height:1.14em;margin-right:.1em;
+  background:url("./images/ui/poke-ball.svg") center/contain no-repeat;
+}
+.brand .b4{color:#f0b632;font-size:.9em;align-self:center;line-height:1}
 .head-row{order:3;flex:1 1 100%;display:flex;align-items:center;gap:8px}
 .topbtns{
   flex:1 1 auto;
@@ -730,6 +742,11 @@ body.layer-open .ver-tag{opacity:0}
   text-align:center;line-height:1.2;margin-top:2px;
 }
 .sp-sub{font-style:normal;font-size:clamp(9px,2.6vw,12px);font-weight:900;color:#b3a77a;letter-spacing:.6px}
+/* v25: 오프닝 아래 몰 세 알 */
+.sp-balls{display:flex;align-items:center;gap:7px;margin-top:5px}
+.sp-balls i{width:clamp(12px,3.2vw,17px);height:clamp(12px,3.2vw,17px);
+  background:url("./images/ui/poke-ball.svg") center/contain no-repeat;opacity:.92}
+.sp-balls i:nth-child(2){transform:translateY(-2px)}
 .snow{position:absolute;color:#ffd979;opacity:.9;animation:snowFall 2.8s ease-in-out infinite}
 .snow.s1{left:12%;top:16%;font-size:17px;animation-delay:-.2s}
 .snow.s2{right:16%;top:12%;font-size:22px;color:#ffb3b0;animation-delay:-.8s}
@@ -829,6 +846,7 @@ body.layer-open .ver-tag{opacity:0}
 .games-head{flex:none;display:flex;align-items:center;gap:6px}
 .gh{flex:1;min-width:0;display:flex;flex-direction:column}
 .gh b{font-size:13.5px;font-weight:900;letter-spacing:-.45px;color:#4a4132}
+.gh-ball{vertical-align:-2px;margin-right:5px}
 .gh i{font-style:normal;font-size:9.5px;font-weight:800;color:#a8987c;letter-spacing:-.2px}
 
 .grid{
@@ -1751,14 +1769,15 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <img class="sp-pika" src="./images/ui/splash-pika.webp?v=23" width="300" height="375" decoding="async" fetchpriority="high" alt="">
     <b class="sp-brand">WONJUN'S CHOCOFUN ENGLISH</b>
     <i class="sp-sub">포켓몬 영어 놀이</i>
+    <span class="sp-balls" aria-hidden="true"><i></i><i></i><i></i></span>
   </div>
 </div>
-<div class="bg" aria-hidden="true"><i>⚡</i><i>♡</i><i>✦</i><i>⚡</i><i>✦</i><i>♡</i><i>✦</i><i>⚡</i><i>♪</i></div>
+<div class="bg" aria-hidden="true"><i>⚡</i><i class="ball"></i><i>✦</i><i>⚡</i><i class="ball"></i><i>♡</i><i class="ball"></i><i>⚡</i><i>✦</i></div>
 
 <main class="app">
   <header class="head">
     <h1 class="brand" id="brandH1" aria-label="WONJUN'S CHOCOFUN ENGLISH">
-      <span class="b1" id="brandName">WONJUN'S</span><span class="b2">CHOCOFUN</span><span class="b3">ENGLISH</span>
+      <span class="b1" id="brandName">WONJUN'S</span><span class="b2">CHOCOFUN</span><span class="b3">ENGLISH</span><span class="b4" aria-hidden="true">⚡</span>
     </h1>
     <div class="head-row">
       <nav class="topbtns" aria-label="메뉴">
@@ -1819,12 +1838,12 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
 
   <section class="games" aria-label="영어 놀이">
     <div class="games-head">
-      <span class="gh"><b>🎮 영어 놀이</b><i id="ghLevel">1단계 A~I · 하고 싶은 놀이를 콕!</i></span>
+      <span class="gh"><b><img class="gh-ball" src="./images/ui/poke-ball.svg" width="15" height="15" alt="" decoding="async">영어 놀이</b><i id="ghLevel">1단계 A~I · 하고 싶은 놀이를 콕!</i></span>
     </div>
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v24</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v25</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
