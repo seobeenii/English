@@ -1,0 +1,32 @@
+{
+  "name": "WONJUN'S CHOCOFUN ENGLISH",
+  "short_name": "초코펀 영어",
+  "description": "피카츄·포켓몬 친구들과 함께하는 파닉스·영어 놀이",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8dc",
+  "theme_color": "#fff8dc",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
