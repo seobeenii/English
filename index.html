@@ -1344,6 +1344,47 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
 }
 .book-reset.confirm{background:#ffdcd6;color:#b4553f}
 
+/* ---------- v33: 도감 옮기기 (다른 폰으로 내보내기 / 가져오기) ---------- */
+.dex-move{margin:0 0 8px}
+.dex-move-tog{
+  width:100%;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:0;
+  border-radius:13px;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.3px;
+  color:#8a7327;text-align:left;background:linear-gradient(160deg,#fffdf0,#fff6da);
+  box-shadow:inset 0 0 0 1.5px #f4e6bb, 0 2px 0 #f0e2b4;
+}
+.dex-move-tog:active{transform:translateY(1px)}
+.dex-move-tog .mvi{font-size:14px;line-height:1}
+.dex-move-tog .mvs{margin-left:auto;font-size:10.5px;font-weight:800;color:#b3a173;letter-spacing:-.2px;white-space:nowrap}
+.dex-move-tog .mvc{font-size:9px;color:#c0b28a;transition:transform .2s ease}
+.dex-move-tog[aria-expanded="true"] .mvc{transform:rotate(180deg)}
+.dex-move-panel{display:flex;flex-direction:column;gap:8px;padding:9px 1px 2px}
+.dex-move-panel[hidden]{display:none}
+.dm-box{padding:10px 11px;border-radius:15px;background:#fffef8;box-shadow:inset 0 0 0 1.5px #f6ecce}
+.dm-t{display:flex;flex-direction:column;gap:1px;margin:0 0 7px}
+.dm-t b{font-size:12px;font-weight:900;color:#7d6a2c;letter-spacing:-.3px}
+.dm-t span{font-size:10.5px;font-weight:800;color:#b0a381;letter-spacing:-.2px;word-break:keep-all}
+.dm-code{
+  display:block;width:100%;min-height:52px;margin:0;padding:8px 9px;border:0;border-radius:11px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.45;color:#5b5232;
+  background:#fffdf4;box-shadow:inset 0 0 0 1.5px #f1e7cd;word-break:break-all;resize:none;
+  -webkit-appearance:none;appearance:none;
+}
+.dm-code:focus{outline:none;box-shadow:inset 0 0 0 2px #a7d8f7}
+.dm-code::placeholder{color:#c3b794;font-family:var(--font);font-weight:800;letter-spacing:-.2px}
+.dm-btn{
+  width:100%;min-height:38px;margin:0 0 7px;padding:0 10px;border:0;border-radius:12px;font-family:inherit;
+  font-size:12px;font-weight:900;letter-spacing:-.3px;color:#fff;
+  background:linear-gradient(160deg,#ffd06a,#ffb03f 60%,#ff9f3f);box-shadow:0 3px 0 #e8a02f;
+}
+.dm-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e8a02f}
+.dm-btn.join{background:linear-gradient(160deg,#8fdcb6,#5cc796 60%,#4fbd8c);box-shadow:0 3px 0 #3fa475}
+.dm-btn.join:active{box-shadow:0 1px 0 #3fa475}
+.dm-msg{margin:0;font-size:10.5px;font-weight:800;line-height:1.5;color:#8b8258;letter-spacing:-.2px;word-break:keep-all}
+.dm-msg:empty{display:none}
+.dm-msg.ok{color:#358f66}
+.dm-msg.err{color:#c9603f}
+.dm-note{margin:0;padding:0 2px;font-size:10px;font-weight:800;line-height:1.5;color:#b3a88a;letter-spacing:-.2px;word-break:keep-all}
+
 /* ---------- 도감 카드 → 포켓몬 소개 팝업 ---------- */
 .sh-dex{
   max-width:330px;padding:0 0 18px;text-align:center;overflow:visible;
@@ -1857,7 +1898,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v32</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v33</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1910,6 +1951,29 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
       <div class="dex-top">
         <span class="dn"><b id="bookCount">0</b> / 100</span>
         <span class="dex-bar" aria-hidden="true"><i id="bookBar"></i></span>
+      </div>
+      <!-- v33: 도감 옮기기 — 다른 폰으로 도감(만난 포켓몬)을 옮긴다 -->
+      <div class="dex-move">
+        <button class="dex-move-tog" id="dexMoveTog" type="button" aria-expanded="false" aria-controls="dexMovePanel">
+          <span class="mvi" aria-hidden="true">📦</span><b>도감 옮기기</b>
+          <span class="mvs" id="dexMoveSub">다른 폰으로 옮기기</span>
+          <span class="mvc" aria-hidden="true">▼</span>
+        </button>
+        <div class="dex-move-panel" id="dexMovePanel" hidden>
+          <div class="dm-box">
+            <p class="dm-t"><b>① 이 폰 도감 내보내기</b><span>도감 코드를 만들어 복사해요</span></p>
+            <button class="dm-btn" id="dexExportBtn" type="button">📤 도감 코드 만들기 · 복사</button>
+            <textarea class="dm-code" id="dexCode" rows="3" readonly spellcheck="false" aria-label="내보낸 도감 코드" placeholder="위 버튼을 누르면 도감 코드가 여기에 나와요"></textarea>
+            <p class="dm-msg" id="dexExportMsg" role="status" aria-live="polite"></p>
+          </div>
+          <div class="dm-box">
+            <p class="dm-t"><b>② 다른 폰 도감 가져오기</b><span>붙여넣으면 지금 도감에 합쳐져요</span></p>
+            <textarea class="dm-code" id="dexPaste" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="가져올 도감 코드" placeholder="다른 폰에서 복사한 WONJUN-DEX: 코드를 붙여넣어 주세요"></textarea>
+            <button class="dm-btn join" id="dexImportBtn" type="button">📥 도감 합치기</button>
+            <p class="dm-msg" id="dexImportMsg" role="status" aria-live="polite"></p>
+          </div>
+          <p class="dm-note">지금 도감은 그대로 두고 새로 만난 포켓몬만 더해요. (도감 100마리)</p>
+        </div>
       </div>
       <div class="pk-grid" id="pkGrid"></div>
       <button class="book-reset" id="bookReset" type="button">도감 비우기</button>
@@ -4357,6 +4421,149 @@ $("#bookReset").addEventListener("click", function(){
   toast("포켓몬 도감을 비웠어요");
 });
 
+/* ================= v33: 도감 옮기기 (내보내기 / 가져오기) =================
+   다른 폰으로 도감을 옮길 때 쓴다.
+   내보내기 — 지금 만난 포켓몬 id 목록(+ 학습 단계)을 「WONJUN-DEX:」 + Base64url 코드로 만든다.
+   가져오기 — 지금 도감에 합집합(union)으로 더한다. 기존 포켓몬은 절대 지우지 않는다. */
+var DEX_CODE_PREFIX = "WONJUN-DEX:";
+function dexB64(str){
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function dexUnb64(b64){
+  var s = String(b64).replace(/-/g, "+").replace(/_/g, "/");
+  while(s.length % 4) s += "=";
+  var bin = atob(s), bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function dexMakeCode(){
+  var ids = PK.own.map(Number).filter(function(id){ return !!pokeById(id); })
+                  .sort(function(a, b){ return a - b; });
+  var payload = {a: "chocofun", v: 1, own: ids, stage: scope,
+                 at: new Date().toISOString().slice(0, 10)};
+  return DEX_CODE_PREFIX + dexB64(JSON.stringify(payload));
+}
+/* 코드 읽기 — 성공하면 {ok:true, ids, stage}, 아니면 {ok:false, msg:한국어 안내} */
+function dexReadCode(text){
+  var raw = String(text == null ? "" : text).replace(/[\s\u00a0\u200b\ufeff]+/g, "");
+  if(!raw) return {ok: false, msg: "도감 코드를 붙여넣어 주세요."};
+  var at = raw.toUpperCase().indexOf(DEX_CODE_PREFIX);
+  if(at < 0) return {ok: false, msg: "도감 코드가 아니에요. 「WONJUN-DEX:」로 시작하는 코드를 붙여넣어 주세요."};
+  var body = raw.slice(at + DEX_CODE_PREFIX.length);
+  if(!body) return {ok: false, msg: "코드가 비어 있어요. 다른 폰에서 코드를 다시 만들어 주세요."};
+  var obj = null;
+  try{ obj = JSON.parse(dexUnb64(body)); }
+  catch(e){ obj = null; }
+  var list = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.own) ? obj.own : null);
+  if(!list) return {ok: false, msg: "코드를 읽을 수 없어요. 코드가 중간에 끊기지 않았는지 확인해 주세요."};
+  var stage = (obj && (obj.stage === "ai" || obj.stage === "az")) ? obj.stage : "";
+  return {ok: true, ids: list, stage: stage};
+}
+/* 가져오기 — 지금 도감에 합치고 결과를 한국어로 돌려준다 */
+function dexImport(text){
+  var r = dexReadCode(text);
+  if(!r.ok) return r;
+  var have = {};
+  PK.own.forEach(function(id){ have[String(Number(id))] = true; });
+  var added = [];
+  r.ids.forEach(function(id){
+    var n = Number(id);
+    if(!isFinite(n) || have[String(n)]) return;
+    if(!pokeById(n)) return;             /* 이 앱에 없는 포켓몬은 건너뛴니다 */
+    have[String(n)] = true;
+    added.push(n);
+  });
+  if(added.length){
+    PK.own = PK.own.concat(added);
+    save(KEY_PK, PK);
+    renderPokeBadge();
+    renderBook();
+  }
+  var stageTail = "";
+  if(r.stage && r.stage !== scope){
+    scope = r.stage;
+    save(KEY_SCOPE, scope);
+    if(typeof renderLevelTag === "function") renderLevelTag();
+    if(typeof applyLevel === "function") applyLevel();
+    stageTail = " 학습 단계도 " + LV_TXT[scope] + "로 맞췄어요.";
+  }
+  var total = PK.own.length;
+  if(added.length){
+    return {ok: true, added: added.length, total: total,
+            msg: "새로 " + added.length + "마리를 만났어요! 이제 도감 " + total + " / " + POKE_FULL + "마리예요." + stageTail};
+  }
+  return {ok: true, added: 0, total: total,
+          msg: "새로 더할 포켓몬이 없어요. 이미 도감 " + total + " / " + POKE_FULL + "마리만큼 모았어요." + stageTail};
+}
+/* 복사 — clipboard API 를 먼저 쓰고, 안 되면 execCommand('copy') 로 넘어간다 */
+function dexCopy(text, ok, fail){
+  function legacy(){
+    var done = false;
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;padding:0;border:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try{ ta.setSelectionRange(0, text.length); }catch(e){}
+      done = document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){ done = false; }
+    if(done){ if(ok) ok(); } else if(fail){ fail(); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ if(ok) ok(); }, legacy);
+  } else legacy();
+}
+var dexMoveTog = $("#dexMoveTog"), dexMovePanel = $("#dexMovePanel");
+var dexCodeEl = $("#dexCode"), dexPasteEl = $("#dexPaste");
+var dexExpMsg = $("#dexExportMsg"), dexImpMsg = $("#dexImportMsg");
+function dexSetMsg(el, text, kind){
+  if(!el) return;
+  el.className = "dm-msg" + (kind ? " " + kind : "");
+  el.textContent = text;
+}
+if(dexMoveTog && dexMovePanel){
+  dexMoveTog.addEventListener("click", function(){
+    var open = dexMoveTog.getAttribute("aria-expanded") === "true";
+    dexMoveTog.setAttribute("aria-expanded", open ? "false" : "true");
+    dexMovePanel.hidden = open;
+    if(!open) blip(true);
+  });
+}
+if($("#dexExportBtn")){
+  $("#dexExportBtn").addEventListener("click", function(){
+    unlockAudio();
+    var code = dexMakeCode();
+    if(dexCodeEl) dexCodeEl.value = code;
+    dexCopy(code, function(){
+      dexSetMsg(dexExpMsg, "코드를 복사했어요! 다른 폰에 붙여넣어 주세요.", "ok");
+      toast("도감 코드를 복사했어요");
+    }, function(){
+      dexSetMsg(dexExpMsg, "코드를 만들었어요. 아래 칸을 길게 눌러 직접 복사해 주세요.", "");
+      if(dexCodeEl){ try{ dexCodeEl.focus(); dexCodeEl.select(); }catch(e){} }
+    });
+  });
+}
+if($("#dexImportBtn")){
+  $("#dexImportBtn").addEventListener("click", function(){
+    unlockAudio();
+    var r = dexImport(dexPasteEl ? dexPasteEl.value : "");
+    if(!r.ok){
+      dexSetMsg(dexImpMsg, r.msg, "err");
+      blip(false);
+      return;
+    }
+    dexSetMsg(dexImpMsg, r.msg, "ok");
+    toast(r.added ? "새 포켓몬 " + r.added + "마리를 더했어요!" : "도감을 확인했어요");
+    if(r.added){ chime(); sparkleBurst($("#bookCount"), 9); }
+    else blip(true);
+  });
+}
+
 /* ================= 공지 / 계획 ================= */
 function noticeDate(iso){
   var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
@@ -4798,7 +5005,8 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v32",
+  openBook: openBook, award: award, audio: audioEl, version: "v33",
+  dexMakeCode: dexMakeCode, dexImport: dexImport, dexReadCode: dexReadCode,
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },

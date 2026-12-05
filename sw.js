@@ -1,6 +1,13 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v33 — 📦 도감 옮기기(다른 폰으로 내보내기/가져오기)를 더했습니다. 포켓몬 도감 위
+      「도감 옮기기」를 누르면 나오는 칸에서 이 폰의 도감(만난 포켓몬 id 목록)과 학습 단계를
+      「WONJUN-DEX:」로 시작하는 짧은 코드로 만들 수 있고(버튼 한 번에 복사, 안 되면
+      칸을 길게 눌러 직접 복사), 다른 폰에서 그 코드를 붙여넣고 「도감 합치기」를 누르면
+      지금 도감에 합집합으로 더해집니다(기존 포켓몬은 그대로, 새로 만난 수·총 수를 안내).
+      저장 키(chocofun.pokemon.v1)와 도감 100마리는 그대로입니다.
+
    v32 — 📢 선생님 공지에 12/4(금) 4회차 수업 · 첫 Class5 숙제 카드를 더했습니다.
       날씨 영어로 소개하기 · 자동차 교구로 대문자·소문자 짝짓기 · 스카프로 Up & Down,
       Fast & Slow 익히기 · 원서 Who Stole the Cookies? 함께 읽기 네 줄과
@@ -69,7 +76,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v32";
+var CACHE = "chocofun-english-v33";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
