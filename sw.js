@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v35 — 📢 선생님 공지에 12/8(화) 카톡 공지 카드를 더했습니다. 레인보우 송 · 계절
+      소개하기 · 좋아하는 동물 · 이번 달 원서와 파닉스 2페이지(음가 인지 워밍업) ·
+      인형 전달 놀이(December!) 여섯 줄과 「클래스5 음가 녹음하기」·「선 긋기·끼적이기」·
+      「알파벳 따라 쓰기」 챙길 일 세 줄. 기존 12/4 공지 카드는 그대로 남아 있습니다.
+
    v33 — 📦 도감 옮기기(다른 폰으로 내보내기/가져오기)를 더했습니다. 포켓몬 도감 위
       「도감 옮기기」를 누르면 나오는 칸에서 이 폰의 도감(만난 포켓몬 id 목록)과 학습 단계를
       「WONJUN-DEX:」로 시작하는 짧은 코드로 만들 수 있고(버튼 한 번에 복사, 안 되면
@@ -76,7 +81,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v33";
+var CACHE = "chocofun-english-v35";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
