@@ -1,6 +1,24 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v40 — 🎤 「피카츄 영상통화」 마이크가 아이가 생각하는 동안에도 꺼지지 않습니다.
+      SpeechRecognition 을 continuous·interimResults 로 켜 두고, 안드로이드 크롬이
+      잠깐 조용하다가 onend 를 내면 200ms 뒤 스스로 다시 켭니다. 답이 정해지거나
+      피카츄가 말할 때·통화를 끝낼 때만 귀를 닫고, 5번째 기분 질문은 문장이
+      중간에 잘리지 않게 확정된 뒤에 받아 줍니다. 화면에는 「듣는 중」 마이크 배지와
+      「천천히 말해도 돼요 · 계속 듣고 있어요」 안내가 유지됩니다.
+      또 이름이 원준(WONJUN·WONJOON)·동화(DONGHWA)이면 작은 화면이 남자아이
+      그림(kid_boy)으로 바뀌고, 그 이름이 든 인사·완료 음성(q_day_wonjun …)을 틀어요.
+      완료 직전에는 「좋아하는 ●●은 뭐니?」(색깔·동물·계절·음식·과일) 중 한 가지를
+      골라 물어보는 6번째 자유 대답 질문이 들어갑니다(정답 없음, 힌트 카드·넘어가기).
+
+   v39 — 📞 「피카츄 영상통화」를 넣고 「풍선 톡톡」을 걷어냈습니다.
+      홈 카드를 누르는 즉시 따르릉 벨소리·진동이 나고, 피카츄가 오늘 요일·날씨·월·
+      계절·기분을 영어로 물어봐요(수원 실시간 날씨 Open-Meteo, Asia/Seoul 날짜).
+      질문이 끝나면 마이크가 저절로 켜져 아이 말을 듣고, 안 되면 카드를 눌러 답합니다.
+      영상(video/pika_*.mp4)은 **캐시에 담지 않고 그대로 통과**시킵니다 — 아이패드
+      Safari 에서 영상이 끊기지 않게. 벨소리·연결음은 가볍고 바로 필요해서 미리 담아 둡니다.
+
    v38 — 🎵 MUSIC에 3번 곡 「Days of the week song」(부제: 월~일 요일 노래 · 점점
       빨라져요)을 더했습니다. 선생님이 보내 주신 요일 노래(1분 11초)를
       audio/days_of_the_week.mp3 로 넣고, 옆 그림은 푸린이 마이크를 들고 노래하는
@@ -18,9 +36,14 @@
       말할 만큼 즐거운 수업이었대요)을 지웠습니다. 다른 카드와 챙길 일은 그대로입니다.
 
    v35 — 📢 선생님 공지에 12/8(화) 카톡 공지 카드를 더했습니다. 레인보우 송 · 계절
-      소개하기 · 좋아하는 동물 · 이번 달 원서와 파닉스 2페이지(음가 인지 워밍업) ·
-      인형 전달 놀이(December!) 여섯 줄과 「클래스5 음가 녹음하기」·「선 긋기·끼적이기」·
-      「알파벳 따라 쓰기」 챙길 일 세 줄. 기존 12/4 공지 카드는 그대로 남아 있습니다.
+      소개하기 · 좋아하는 동물 · 이번 달 원서와 파닉스 2페이지 · 인형 전달 놀이
+      (December!) 여섯 줄과 「클래스5 음가 녹음하기」 등 챙길 일 세 줄. 기존 12/4 공지
+      카드는 그대로 아래에 남아 있습니다.
+
+   v34 — 📢 앱 공지는 12/4(금) 4회차 수업 · 첫 Class5 숙제 카드 그대로 두고,
+      v33에서 잠깐 올렸던 12/7(월) Class5 숙제표 카드는 다시 걷어냈습니다.
+      (숙제 진행은 카톡 공지로만 챙기기로) 화면은 그대로지만 캐시만 새로
+      내려받도록 버전을 올립니다.
 
    v33 — 📦 도감 옮기기(다른 폰으로 내보내기/가져오기)를 더했습니다. 포켓몬 도감 위
       「도감 옮기기」를 누르면 나오는 칸에서 이 폰의 도감(만난 포켓몬 id 목록)과 학습 단계를
@@ -97,7 +120,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v38";
+var CACHE = "chocofun-english-v40";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
@@ -116,8 +139,19 @@ var ASSETS = ["./manifest.webmanifest", "./favicon.svg", "./icon-192.png",
               "./images/ui/poke-piplup-sm.webp?v=23",
               "./images/ui/class5.webp?v=24", "./images/ui/book.webp?v=16",
               "./images/ui/game-match.webp?v=24", "./images/ui/game-listen.webp?v=24",
-              "./images/ui/game-balloon.webp?v=24", "./images/ui/game-trace.webp?v=24",
+              "./images/ui/game-videocall.webp?v=39", "./images/ui/game-trace.webp?v=24",
               "./images/ui/game-speak.webp?v=24",
+              /* v39: 영상통화 — 카드를 누르는 순간 울려야 하는 벨소리·연결음만 미리 담는다 */
+              "./audio/videocall/ringtone.mp3?v=39", "./audio/videocall/connect.mp3?v=39",
+              "./images/videocall/pika.webp?v=39", "./images/videocall/kid.webp?v=39",
+              /* v40: 원준·동화 — 남자아이 작은 화면 그림과 전용 인사·완료 음성 */
+              "./images/videocall/kid_boy.webp?v=40",
+              "./audio/videocall/q_day_wonjun.mp3?v=40", "./audio/videocall/done_wonjun.mp3?v=40",
+              "./audio/videocall/q_day_donghwa.mp3?v=40", "./audio/videocall/done_donghwa.mp3?v=40",
+              /* v40: 6번째 「좋아하는 ●●은 뭐니?」 질문 5가지 + 리액션 */
+              "./audio/videocall/q_fav_color.mp3?v=40", "./audio/videocall/q_fav_animal.mp3?v=40",
+              "./audio/videocall/q_fav_season.mp3?v=40", "./audio/videocall/q_fav_food.mp3?v=40",
+              "./audio/videocall/q_fav_fruit.mp3?v=40", "./audio/videocall/a_fav_any.mp3?v=40",
               /* v17: 상단 버튼 4종(공지·계획·알파벳) 미니 아이콘 */
               "./images/ui/pill-notice.webp?v=24", "./images/ui/pill-plan.webp?v=24",
               "./images/ui/pill-abc.webp?v=24",
@@ -151,8 +185,12 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
-  /* 다른 사이트(폰트·CDN) 요청은 그대로 브라우저에 맡긴다 */
-  if (new URL(req.url).origin !== location.origin) return;
+  var reqUrl = new URL(req.url);
+  /* 다른 사이트(폰트·CDN·Open-Meteo 날씨) 요청은 그대로 브라우저에 맡긴다 */
+  if (reqUrl.origin !== location.origin) return;
+  /* v39: 영상(mp4)은 절대 캐시하지 않고 가로채지도 않는다.
+     서비스워커가 mp4 를 물면 아이패드 Safari 에서 영상이 끊기고 버퍼링이 생긴다. */
+  if (/\.mp4$/i.test(reqUrl.pathname)) return;
   /* 오디오 구간(Range) 요청은 브라우저에 그대로 맡긴다 */
   if (req.headers.get("range")) return;
 
