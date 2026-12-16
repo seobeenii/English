@@ -1,6 +1,13 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v42 — 🎈 「풍선 톡톡」이 돌아왔습니다(v38 코드 그대로) + 🧽 따라 쓰기 지우개.
+      v39에서 피카츄 영상통화로 바뀌며 사라졌던 알파벳 풍선 놀이를 홈 3번 카드에 다시
+      넣었습니다. 같은 알파벳 풍선 3개를 터뜨리면 다음 알파벳, 한 판에 새 포켓몬 하나.
+      영상통화·공지·도감·음원은 그대로이고, 놀이가 6개가 되어 홈은 2열 × 3행입니다.
+      따라 쓰기 화면에는 🧽 지우개 버튼을 더했습니다 — 손글씨만 문질러 지우고
+      가이드 글씨는 남습니다. 다시 누르거나 크레용 색을 고르면 펜으로 돌아옵니다.
+
    v41 — 📢 12/15(화) 선생님 카톡 공지 카드를 맨 위에 넣었습니다 (산타 기분놀이·쿠키북·Phonics D·E·F).
 
    v40 — 🎤 「피카츄 영상통화」 마이크가 아이가 생각하는 동안에도 꺼지지 않습니다.
@@ -122,7 +129,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v41";
+var CACHE = "chocofun-english-v42";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
@@ -141,7 +148,8 @@ var ASSETS = ["./manifest.webmanifest", "./favicon.svg", "./icon-192.png",
               "./images/ui/poke-piplup-sm.webp?v=23",
               "./images/ui/class5.webp?v=24", "./images/ui/book.webp?v=16",
               "./images/ui/game-match.webp?v=24", "./images/ui/game-listen.webp?v=24",
-              "./images/ui/game-videocall.webp?v=39", "./images/ui/game-trace.webp?v=24",
+              "./images/ui/game-balloon.webp?v=24", "./images/ui/game-videocall.webp?v=39",
+              "./images/ui/game-trace.webp?v=24",
               "./images/ui/game-speak.webp?v=24",
               /* v39: 영상통화 — 카드를 누르는 순간 울려야 하는 벨소리·연결음만 미리 담는다 */
               "./audio/videocall/ringtone.mp3?v=39", "./audio/videocall/connect.mp3?v=39",
