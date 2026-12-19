@@ -1,6 +1,9 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v43 — 📢 12/18(금) 선생님 카톡 공지 카드를 맨 위에 넣었습니다 (Twelve Months Song · Santa in the Chimney ·
+      Roll the Dice · Who Stole the Cookies? · 다음 시간 H·I 예고 · Class5 숙제). 다른 기능은 v42 그대로입니다.
+
    v42 — 🎈 「풍선 톡톡」이 돌아왔습니다(v38 코드 그대로) + 🧽 따라 쓰기 지우개.
       v39에서 피카츄 영상통화로 바뀌며 사라졌던 알파벳 풍선 놀이를 홈 3번 카드에 다시
       넣었습니다. 같은 알파벳 풍선 3개를 터뜨리면 다음 알파벳, 한 판에 새 포켓몬 하나.
@@ -129,7 +132,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v42";
+var CACHE = "chocofun-english-v43";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
