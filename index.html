@@ -2321,7 +2321,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v43</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v44</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2662,7 +2662,15 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"id": "n20261218", "date": "2026-12-18", "source": "선생님 카톡", "title": "Twelve Months Song · 산타 굴뚝 · Roll the Dice · Body Parts",
+var NOTICES = [{"id": "n20261222", "date": "2026-12-22", "source": "선생님 카톡", "title": "Phonics Unit 3 · Let's Make a Tree! · 동화 & 산타",
+  "legacy": [], "map": [],
+  "points": ["Phonics — 파닉스 Unit 3를 마무리하고, G·H·I로 시작하는 단어를 알아보고 소리 내어 읽으며 자연스럽게 발화 연습하기",
+             "Let's Make a Tree! — 「Let's make a tree!」를 외치며 각자 개성 있는 크리스마스 트리 만들기 · 완성 뒤에는 「I made it!」(제가 만들었어요!)이라고 자신 있게 외치며 오늘 배운 표현 사용하기",
+             "Christmas Story & Santa — 크리스마스 영어 동화 《Merry Christmas, Big Hungry Bear!》 함께 읽고 기다리던 산타 할아버지 만나기",
+             "선생님 인사 — 오늘의 특별한 시간이 즐거운 크리스마스 추억으로 오래 남기를 바라며, 가족과 함께 따뜻하고 행복한 성탄절 보내기 (Merry Christmas!)"],
+  "items": ["클래스5에서 파닉스 Unit 3 복습하기",
+            "가정에서도 가볍게 복습할 수 있도록 격려하기"]},
+ {"id": "n20261218", "date": "2026-12-18", "source": "선생님 카톡", "title": "Twelve Months Song · 산타 굴뚝 · Roll the Dice · Body Parts",
   "legacy": [], "map": [],
   "points": ["Twelve Months Song — 12개월을 노래로 익히고, 반복해서 듣고 따라 부르며 월 이름과 발음을 입에 익히기",
              "Santa in the Chimney — 굴뚝에 갇힌 산타를 꺼내 주며 다양한 기분을 영어로 표현하기",
@@ -6379,7 +6387,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v43",
+  openBook: openBook, award: award, audio: audioEl, version: "v44",
   dexMakeCode: dexMakeCode, dexImport: dexImport, dexReadCode: dexReadCode,
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
